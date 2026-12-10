@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "0.11.0"
+  version: "0.11.1"
   # photo-tagger needs Python >= 3.14, higher than conda-forge's global
   # python_min, so override it here and reference ${{ python_min }} below.
   python_min: "3.14"
@@ -12,7 +12,7 @@ recipe:
 
 source:
   url: https://pypi.org/packages/source/p/photo-tagger/photo_tagger-${{ version }}.tar.gz
-  sha256: 91a1d54eea76b5036756d471b90913de0f45c08b03d07e6c581edcc8cfb3846b
+  sha256: dc6dff203f722e21325625d02d23425837f45915c8be14626eee880265f26629
 
 build:
   number: 0
@@ -31,28 +31,29 @@ outputs:
     requirements:
       host:
         - python ${{ python_min }}.*
-        - uv-build >=0.13.5,<1.0.0
+        - uv-build >=0.13.13,<1.0.0
         - pip
       run:
         - python >=${{ python_min }}
-        - cyclopts >=5.3.0
-        - filelock >=4.2.4
-        - httpx2 >=2.16.0
-        - loguru >=0.7.3
-        - numpy >=2.5.4
+        - cyclopts >=5.7.3
+        - filelock >=4.3.3
+        - httpx2 >=2.18.1
+        - loguru >=0.8.0
+        - numpy >=2.5.5
         # photo-tagger talks to every backend through pydantic-ai's OpenAI model,
         # which imports the `openai` package. The conda-forge `pydantic-ai` ships
         # only the slim core (no model extras), so depend on `openai` explicitly.
-        # The floor tracks pydantic-ai's own `openai` extra, which wants >=3.26.0
-        # as of 2.61. `tiktoken` stays out: the OpenAI model does not import it.
-        - openai >=3.26.0
+        # The floor tracks pydantic-ai's own `openai` extra, which wants >=3.50.0
+        # as of 2.79. `tiktoken` stays out: the OpenAI model does not import it.
+        - openai >=3.50.0
         - pillow >=13.0.0
-        - pydantic >=2.14.1
-        - pydantic-ai >=2.61.0
+        - pillow-heif >=1.9.0
+        - pydantic >=2.14.4
+        - pydantic-ai >=2.79.0
         - pyexiftool >=0.5.6
-        - rawpy >=0.27.1
+        - rawpy >=0.28.0
         - rich >=15.0.0
-        - tomlkit >=0.15.2
+        - tomlkit >=0.15.3
         # photo-tagger shells out to the `exiftool` binary at runtime to read/write
         # metadata, so depend on it directly (not just via pyexiftool).
         - exiftool
@@ -83,9 +84,7 @@ outputs:
       run:
         - python >=${{ python_min }}
         - ${{ pin_subpackage("photo-tagger", exact=true) }}
-        # The `gui` extra asks for >=6.12.0, but conda-forge has only 6.11.2 so far.
-        # Raise this floor once 6.12 lands on conda-forge.
-        - pyside6 >=6.11.2
+        - pyside6 >=6.12.1
     tests:
       - requirements:
           run:

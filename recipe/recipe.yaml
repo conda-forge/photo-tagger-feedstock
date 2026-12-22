@@ -15,7 +15,7 @@ source:
   sha256: 75ff36eb827cb03fedecca1741e159a904d08edd3a48256387651f3b03f7c8de
 
 build:
-  number: 0
+  number: 1
   noarch: python
 
 outputs:
@@ -57,6 +57,9 @@ outputs:
         # photo-tagger shells out to the `exiftool` binary at runtime to read/write
         # metadata, so depend on it directly (not just via pyexiftool).
         - exiftool
+      run_constraints:
+        # Optional, for video tagging: the floor of the `video` extra.
+        - av >=19.1.0
     tests:
       - python:
           imports:
@@ -75,8 +78,9 @@ outputs:
       name: photo-tagger-gui
     build:
       # Metapackage: the GUI code ships in the photo-tagger package; this output
-      # only pins it together with PySide6 (the `gui` extra) so `photo-tagger
-      # gui` works without a separate `pip install`. No build step of its own.
+      # only pins it together with PySide6 (the `gui` extra) and PyAV (the `video`
+      # extra), so `photo-tagger gui` works, and tags videos, without a separate
+      # install. No build step of its own.
       noarch: python
     requirements:
       host:
@@ -85,6 +89,7 @@ outputs:
         - python >=${{ python_min }},<3.16
         - ${{ pin_subpackage("photo-tagger", exact=true) }}
         - pyside6 >=6.12.1
+        - av >=19.1.0
     tests:
       - requirements:
           run:
@@ -95,6 +100,8 @@ outputs:
             QT_QPA_PLATFORM: offscreen
           content:
             - python -c "import photo_tagger.gui"
+            # Load PyAV and its FFmpeg, and check that they decode the usual codecs.
+            - python -c "from photo_tagger.video.support import video_support; s = video_support(); assert not s.missing_decoders, s"
 
 about:
   summary: CLI tool to describe photos and add keywords using AI
@@ -106,7 +113,9 @@ about:
 
     It requires a running Ollama or LM Studio server that hosts a vision-language
     model, and the ExifTool binary available on PATH. The optional photo-tagger-gui
-    package adds a PySide6 desktop frontend (the `photo-tagger gui` command).
+    package adds a PySide6 desktop frontend (the `photo-tagger gui` command) and
+    PyAV, which lets both the GUI and the CLI tag videos. To tag videos with the
+    CLI alone, install `av` next to photo-tagger.
   license: MIT
   license_file: LICENSE
   homepage: https://juliobs.com/projects/photo-tagger/

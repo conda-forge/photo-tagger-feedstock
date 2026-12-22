@@ -1,10 +1,10 @@
 schema_version: 1
 
 context:
-  version: "0.11.1"
-  # photo-tagger needs Python >= 3.14, higher than conda-forge's global
+  version: "0.12.0"
+  # photo-tagger needs Python >= 3.15, higher than conda-forge's global
   # python_min, so override it here and reference ${{ python_min }} below.
-  python_min: "3.14"
+  python_min: "3.15"
 
 recipe:
   name: photo-tagger
@@ -12,7 +12,7 @@ recipe:
 
 source:
   url: https://pypi.org/packages/source/p/photo-tagger/photo_tagger-${{ version }}.tar.gz
-  sha256: dc6dff203f722e21325625d02d23425837f45915c8be14626eee880265f26629
+  sha256: 75ff36eb827cb03fedecca1741e159a904d08edd3a48256387651f3b03f7c8de
 
 build:
   number: 0
@@ -31,25 +31,25 @@ outputs:
     requirements:
       host:
         - python ${{ python_min }}.*
-        - uv-build >=0.13.13,<1.0.0
+        - uv-build >=0.14.0,<1.0.0
         - pip
       run:
-        - python >=${{ python_min }}
-        - cyclopts >=5.7.3
-        - filelock >=4.3.3
+        - python >=${{ python_min }},<3.16
+        - cyclopts >=5.8.1
+        - filelock >=4.7.0
         - httpx2 >=2.18.1
         - loguru >=0.8.0
         - numpy >=2.5.5
         # photo-tagger talks to every backend through pydantic-ai's OpenAI model,
         # which imports the `openai` package. The conda-forge `pydantic-ai` ships
         # only the slim core (no model extras), so depend on `openai` explicitly.
-        # The floor tracks pydantic-ai's own `openai` extra, which wants >=3.50.0
-        # as of 2.79. `tiktoken` stays out: the OpenAI model does not import it.
-        - openai >=3.50.0
+        # The floor tracks pydantic-ai's own `openai` extra, which wants >=3.70.0
+        # as of 2.83. `tiktoken` stays out: the OpenAI model does not import it.
+        - openai >=3.70.0
         - pillow >=13.0.0
         - pillow-heif >=1.9.0
         - pydantic >=2.14.4
-        - pydantic-ai >=2.79.0
+        - pydantic-ai >=2.83.0
         - pyexiftool >=0.5.6
         - rawpy >=0.28.0
         - rich >=15.0.0
@@ -82,7 +82,7 @@ outputs:
       host:
         - python ${{ python_min }}.*
       run:
-        - python >=${{ python_min }}
+        - python >=${{ python_min }},<3.16
         - ${{ pin_subpackage("photo-tagger", exact=true) }}
         - pyside6 >=6.12.1
     tests:

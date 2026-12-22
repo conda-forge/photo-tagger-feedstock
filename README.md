@@ -20,7 +20,9 @@ embed the updates directly into each photo with --embed-in-photo.
 
 It requires a running Ollama or LM Studio server that hosts a vision-language
 model, and the ExifTool binary available on PATH. The optional photo-tagger-gui
-package adds a PySide6 desktop frontend (the `photo-tagger gui` command).
+package adds a PySide6 desktop frontend (the `photo-tagger gui` command) and
+PyAV, which lets both the GUI and the CLI tag videos. To tag videos with the
+CLI alone, install `av` next to photo-tagger.
 
 Current build status
 ====================

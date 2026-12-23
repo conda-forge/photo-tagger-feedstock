@@ -15,7 +15,7 @@ source:
   sha256: 75ff36eb827cb03fedecca1741e159a904d08edd3a48256387651f3b03f7c8de
 
 build:
-  number: 1
+  number: 2
   noarch: python
 
 outputs:
@@ -102,20 +102,36 @@ outputs:
             - python -c "import photo_tagger.gui"
             # Load PyAV and its FFmpeg, and check that they decode the usual codecs.
             - python -c "from photo_tagger.video.support import video_support; s = video_support(); assert not s.missing_decoders, s"
+    about:
+      summary: Desktop app to describe photos and videos and add keywords using AI
+      description: |
+        Photo Tagger asks a vision-language model to analyze your photos and
+        videos, and writes Lightroom-compatible titles, descriptions, and
+        keywords. In the desktop app you can review and edit the suggestions
+        before you save them. Start it with `photo-tagger gui`.
+
+        This package installs the photo-tagger CLI, PySide6 for the window, and
+        PyAV for the videos. It needs a vision-language model, on a local server
+        (Ollama, LM Studio, or llama.cpp) or at any OpenAI-compatible service.
+      license: MIT
+      license_file: LICENSE
+      homepage: https://juliobs.com/projects/photo-tagger/
+      repository: https://github.com/jbsilva/photo-tagger
+      documentation: https://docs.tagger.photo/usage/gui/
 
 about:
-  summary: CLI tool to describe photos and add keywords using AI
+  summary: CLI tool to describe photos and videos and add keywords using AI
   description: |
-    Photo Tagger is a command-line helper that asks a vision-language model to
-    analyze your photos and writes Lightroom-compatible metadata. By default it
-    keeps your originals untouched by creating XMP sidecar files, but it can
-    embed the updates directly into each photo with --embed-in-photo.
+    Photo Tagger is a command-line tool that asks a vision-language model to
+    analyze your photos and videos, and writes Lightroom-compatible titles,
+    descriptions, and keywords. By default it keeps your originals untouched by
+    creating XMP sidecar files. With --embed-in-photo it writes into each photo
+    instead; the tags of a video always go to a sidecar.
 
-    It requires a running Ollama or LM Studio server that hosts a vision-language
-    model, and the ExifTool binary available on PATH. The optional photo-tagger-gui
-    package adds a PySide6 desktop frontend (the `photo-tagger gui` command) and
-    PyAV, which lets both the GUI and the CLI tag videos. To tag videos with the
-    CLI alone, install `av` next to photo-tagger.
+    It needs a vision-language model, on a local server (Ollama, LM Studio, or
+    llama.cpp) or at any OpenAI-compatible service. To tag videos, install `av`
+    (PyAV) next to photo-tagger. The photo-tagger-gui package adds the desktop
+    app, and already includes PyAV.
   license: MIT
   license_file: LICENSE
   homepage: https://juliobs.com/projects/photo-tagger/

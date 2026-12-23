@@ -18,10 +18,11 @@ Development: https://github.com/jbsilva/photo-tagger
 Documentation: https://docs.tagger.photo/
 
 Photo Tagger is a command-line tool that asks a vision-language model to
-analyze your photos and videos, and writes Lightroom-compatible titles,
-descriptions, and keywords. By default it keeps your originals untouched by
-creating XMP sidecar files. With --embed-in-photo it writes into each photo
-instead; the tags of a video always go to a sidecar.
+analyze your photos and videos, and writes a title, a description, and
+keywords for each one. Lightroom reads them for photos. By default it keeps
+your originals untouched by creating XMP sidecar files. With --embed-in-photo
+it writes into each photo instead. The tags of a video always go to a
+sidecar, which Lightroom ignores.
 
 It needs a vision-language model, on a local server (Ollama, LM Studio, or
 llama.cpp) or at any OpenAI-compatible service. To tag videos, install `av`
@@ -42,9 +43,10 @@ Development: https://github.com/jbsilva/photo-tagger
 Documentation: https://docs.tagger.photo/usage/gui/
 
 Photo Tagger asks a vision-language model to analyze your photos and
-videos, and writes Lightroom-compatible titles, descriptions, and
-keywords. In the desktop app you can review and edit the suggestions
-before you save them. Start it with `photo-tagger gui`.
+videos, and writes a title, a description, and keywords for each one.
+Lightroom reads them for photos. The tags of a video go to an XMP sidecar
+file, which Lightroom ignores. In the desktop app you can review and edit
+the suggestions before you save them. Start it with `photo-tagger gui`.
 
 This package installs the photo-tagger CLI, PySide6 for the window, and
 PyAV for the videos. It needs a vision-language model, on a local server

@@ -3,26 +3,54 @@ About photo-tagger-feedstock
 
 Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/photo-tagger-feedstock/blob/main/LICENSE.txt)
 
+
+About photo-tagger
+------------------
+
 Home: https://juliobs.com/projects/photo-tagger/
 
 Package license: MIT
 
-Summary: CLI tool to describe photos and add keywords using AI
+Summary: CLI tool to describe photos and videos and add keywords using AI
 
 Development: https://github.com/jbsilva/photo-tagger
 
 Documentation: https://docs.tagger.photo/
 
-Photo Tagger is a command-line helper that asks a vision-language model to
-analyze your photos and writes Lightroom-compatible metadata. By default it
-keeps your originals untouched by creating XMP sidecar files, but it can
-embed the updates directly into each photo with --embed-in-photo.
+Photo Tagger is a command-line tool that asks a vision-language model to
+analyze your photos and videos, and writes a title, a description, and
+keywords for each one. Lightroom reads them for photos. By default it keeps
+your originals untouched by creating XMP sidecar files. With --embed-in-photo
+it writes into each photo instead. The tags of a video always go to a
+sidecar, which Lightroom ignores.
 
-It requires a running Ollama or LM Studio server that hosts a vision-language
-model, and the ExifTool binary available on PATH. The optional photo-tagger-gui
-package adds a PySide6 desktop frontend (the `photo-tagger gui` command) and
-PyAV, which lets both the GUI and the CLI tag videos. To tag videos with the
-CLI alone, install `av` next to photo-tagger.
+It needs a vision-language model, on a local server (Ollama, LM Studio, or
+llama.cpp) or at any OpenAI-compatible service. To tag videos, install `av`
+(PyAV) next to photo-tagger. The photo-tagger-gui package adds the desktop
+app, and already includes PyAV.
+
+About photo-tagger-gui
+----------------------
+
+Home: https://juliobs.com/projects/photo-tagger/
+
+Package license: MIT
+
+Summary: Desktop app to describe photos and videos and add keywords using AI
+
+Development: https://github.com/jbsilva/photo-tagger
+
+Documentation: https://docs.tagger.photo/usage/gui/
+
+Photo Tagger asks a vision-language model to analyze your photos and
+videos, and writes a title, a description, and keywords for each one.
+Lightroom reads them for photos. The tags of a video go to an XMP sidecar
+file, which Lightroom ignores. In the desktop app you can review and edit
+the suggestions before you save them. Start it with `photo-tagger gui`.
+
+This package installs the photo-tagger CLI, PySide6 for the window, and
+PyAV for the videos. It needs a vision-language model, on a local server
+(Ollama, LM Studio, or llama.cpp) or at any OpenAI-compatible service.
 
 Current build status
 ====================
